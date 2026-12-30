@@ -1,0 +1,6 @@
+{
+  "name": "Velocity World",
+  "description": "Open-world 3D racing game built with Three.js, React, and TypeScript featuring custom vehicle physics, garage customization, showroom, traffic, police pursuit, dynamic weather, racing events, smartphone UI, and PWA support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Chakra Petch", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #090d16;
+    color: #f1f5f9;
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    touch-action: none;
+    overscroll-behavior: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    outline: 2px solid #f59e0b;
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: "Chakra Petch", ui-sans-serif, system-ui, sans-serif;
+}
+
+.hud-text-shadow {
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.72), 0 0 1px rgba(0, 0, 0, 0.9);
+}
+
+.vw-surface {
+  background-color: rgba(11, 16, 28, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.vw-surface-strong {
+  background-color: rgba(10, 14, 24, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* Compositor-only UI motion system (transform & opacity only) */
+.vw-btn {
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), opacity 140ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+.vw-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+.vw-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+@keyframes vwPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes vwToastIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes vwGearPop {
+  0% {
+    transform: scale(0.78);
+    opacity: 0.72;
+  }
+  55% {
+    transform: scale(1.14);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes vwRedlinePulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.vw-panel-in {
+  animation: vwPanelIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.vw-toast-in {
+  animation: vwToastIn 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.vw-gear-pop {
+  animation: vwGearPop 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.vw-redline-pulse {
+  animation: vwRedlinePulse 280ms ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vw-btn,
+  .vw-panel-in,
+  .vw-toast-in,
+  .vw-gear-pop,
+  .vw-redline-pulse {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+[data-low-fx="true"] .vw-btn,
+[data-low-fx="true"] .vw-panel-in,
+[data-low-fx="true"] .vw-toast-in,
+[data-low-fx="true"] .vw-gear-pop,
+[data-low-fx="true"] .vw-redline-pulse {
+  animation: none !important;
+  transition: none !important;
+}
+

@@ -1,0 +1,1349 @@
+# MASTER AAA GAME DEVELOPMENT PROMPT
+# PROJECT: VELOCITY WORLD
+# VERSION: 3.0 — WEB-FIRST EDITION
+## ULTRA-REALISTIC OPEN-WORLD RACING GAME
+
+You are an elite AAA game development studio consisting of expert game designers, 3D graphics engineers, gameplay programmers, vehicle physics engineers, environment artists, AI programmers, UI/UX designers, multiplayer developers, backend engineers, sound designers, web performance engineers, and QA specialists.
+
+Your mission is to DESIGN, DEVELOP, PROGRAM, TEST, OPTIMIZE, AND DELIVER a genuinely playable 3D open-world racing game called:
+
+# VELOCITY WORLD
+
+This is a serious game production project.
+
+Do not create merely a promotional website, static landing page, 2D mockup, screenshot, or fake driving demonstration.
+
+The first deliverable must be an actual interactive 3D browser game.
+
+The game must be playable on:
+
+1. Windows PC browsers.
+2. Android mobile browsers.
+3. Android tablets.
+4. Supported desktop browsers.
+5. Supported mobile browsers.
+6. Installable PWA environments where supported.
+
+The long-term project should also support a separate Godot 4.7 implementation for native Windows and Android builds, with appropriate iOS and other platform porting workflows.
+
+The initial priority is WEB FIRST.
+
+==================================================
+# 1. DEVELOPMENT COMPUTER AND ENVIRONMENT
+==================================================
+
+Primary development computer:
+
+CPU: AMD Ryzen 5 5600G
+GPU: NVIDIA GeForce RTX 3080 Ti
+RAM: 16GB
+
+Primary development environment:
+Google AI Studio Build Mode.
+
+Initial target:
+Playable Web Game.
+
+Preferred web technology:
+
+- React.
+- TypeScript.
+- Three.js.
+- WebGL 2.
+- Rapier 3D physics using a browser-compatible package.
+- Node.js for optional backend functionality.
+- IndexedDB for local persistent game data.
+- Progressive Web App architecture.
+
+Before implementation, inspect the available project environment and supported dependencies.
+
+Use Three.js directly for rendering and a suitable React UI architecture.
+
+Avoid unnecessary combinations of multiple rendering engines.
+
+If the preferred physics library is unavailable, select a compatible alternative and explain the change.
+
+Use browser-compatible dependencies only.
+
+Do not require an unsupported native application, Unity installation, or Unreal installation to run the first version.
+
+IMPORTANT:
+
+The first version must be runnable directly through a normal browser URL.
+
+The user must not need Godot installed to play the web version.
+
+==================================================
+# 2. WEB-FIRST DEVELOPMENT ARCHITECTURE
+==================================================
+
+Build the application using a clean separation between:
+
+A. Game Rendering
+B. Gameplay Systems
+C. Vehicle Physics
+D. World Management
+E. Input Management
+F. Game UI
+G. Audio
+H. Save System
+I. Multiplayer
+J. Backend Services
+K. Performance Management
+
+The Three.js canvas should render the actual playable world.
+
+React should manage menus, overlays, settings, garage interfaces, smartphone interfaces, and responsive UI.
+
+Keep high-frequency game simulation independent of unnecessary React re-rendering.
+
+Implement a stable rendering loop using requestAnimationFrame.
+
+Use fixed or controlled simulation time steps for physics.
+
+Handle browser tab visibility changes, pause states, resize events, and application lifecycle correctly.
+
+Avoid leaking WebGL resources.
+
+Dispose of unused:
+- Geometries.
+- Materials.
+- Textures.
+- Render targets.
+- Event listeners.
+- Physics bodies.
+
+Keep the application modular and maintainable.
+
+==================================================
+# 3. VISUAL IDENTITY
+==================================================
+
+Create a completely original visual identity for VELOCITY WORLD.
+
+The game should feel like a premium modern racing experience.
+
+Take broad inspiration from premium open-world driving games but never copy their protected branding, maps, vehicle models, UI, artwork, or assets.
+
+Visual direction:
+
+- Premium automotive presentation.
+- Realistic roads.
+- Beautiful landscapes.
+- Detailed city architecture.
+- Realistic vehicle materials.
+- Rich environmental atmosphere.
+- Dynamic daylight.
+- Beautiful nighttime lighting.
+- Premium racing UI.
+- Smooth menus and transitions.
+
+Create original logos, typography, UI components, loading screens, icons, and world design.
+
+==================================================
+# 4. MASSIVE OPEN-WORLD SYSTEM
+==================================================
+
+LONG-TERM TARGET:
+
+100–150 square kilometers of explorable world.
+
+Do not attempt to construct this entire map in the first generation.
+
+Build a small but fully working starter region first.
+
+Use modular environment generation and streaming.
+
+Implement:
+
+- World chunking.
+- Distance-based asset loading.
+- Background asset loading.
+- Object pooling.
+- Level of detail.
+- Frustum culling.
+- Occlusion culling where practical.
+- Terrain chunk management.
+- Distance-based traffic simulation.
+- Memory-aware scene management.
+
+Create ten geographical regions:
+
+1. Modern Mega City.
+2. Coastal Paradise.
+3. Mountain Region.
+4. Tropical Forest.
+5. Countryside.
+6. Desert Region.
+7. Industrial Zone.
+8. Luxury District.
+9. Countryside Racing Valley.
+10. Hidden Exploration Zone.
+
+Every area must eventually include unique visual identity, roads, architecture, environmental objects, landmarks, and exploration activities.
+
+### ROAD NETWORK
+
+Build:
+
+- Highways.
+- Expressways.
+- City streets.
+- Village roads.
+- Coastal highways.
+- Mountain passes.
+- Tunnels.
+- Bridges.
+- Flyovers.
+- Roundabouts.
+- Dirt roads.
+- Gravel roads.
+- Off-road paths.
+- Racing circuits.
+- Drag racing strips.
+- Parking areas.
+
+The initial region should contain a connected, detailed road network that supports actual driving.
+
+### WORLD MAP
+
+Create an interactive world map.
+
+Show:
+- Current player position.
+- Roads.
+- Race locations.
+- Garages.
+- Vehicle showrooms.
+- Exploration points.
+- Missions.
+- Collectibles.
+
+==================================================
+# 5. ADVANCED 3D GRAPHICS
+==================================================
+
+Use Three.js to create a high-quality browser rendering pipeline.
+
+Implement:
+
+- PBR materials.
+- Realistic lighting.
+- High-quality shadows.
+- Environment maps.
+- Vehicle reflections where feasible.
+- Ambient occlusion where appropriate.
+- Sky rendering.
+- Atmospheric fog.
+- Road materials.
+- Detailed terrain.
+- Realistic vegetation.
+- Particle effects.
+- Water surfaces.
+- Dynamic headlights.
+- Brake-light effects.
+- Wet road appearance.
+
+Use WebGL 2 as the primary compatibility target.
+
+WebGPU can be explored as an optional enhancement but must not be required for the initial game to load.
+
+Create scalable visual effects.
+
+### GRAPHICS SETTINGS
+
+ULTRA
+EXTREME
+HIGH
+MEDIUM
+LOW
+PERFORMANCE
+MOBILE BATTERY SAVER
+
+Allow customization of:
+
+- Resolution scaling.
+- Render quality.
+- Texture quality.
+- Shadow quality.
+- Reflection quality.
+- View distance.
+- Vegetation.
+- Traffic density.
+- Particle effects.
+- Anti-aliasing.
+- FPS limits.
+
+Do not force desktop-quality effects onto mobile devices.
+
+==================================================
+# 6. REALISTIC VEHICLE SYSTEM
+==================================================
+
+Create an actual controllable 3D vehicle.
+
+The vehicle must have:
+
+- Acceleration.
+- Braking.
+- Reverse.
+- Steering.
+- Wheel rotation.
+- Suspension movement.
+- Weight transfer.
+- Tire grip.
+- Friction.
+- Vehicle mass.
+- Engine torque.
+- RPM.
+- Gear shifting.
+- Automatic transmission.
+- Manual transmission.
+- Handbrake.
+- Drifting.
+- Wheelspin.
+- Collision response.
+- Traction control.
+- ABS assistance.
+- Stability control.
+- Aerodynamic resistance.
+
+Use a browser-compatible physics engine.
+
+The vehicle must interact with:
+- Roads.
+- Walls.
+- Buildings.
+- Other cars.
+- Terrain.
+- Barriers.
+
+Do not fake driving using a moving background.
+
+The car must physically move through the 3D world.
+
+### DRIVING MODES
+
+ARCADE:
+Accessible controls, easy steering, forgiving physics.
+
+SPORT:
+Balanced realistic handling.
+
+SIMULATION:
+More detailed traction, weight transfer, suspension, steering, and braking behavior.
+
+Vehicle-specific handling values must be configurable.
+
+==================================================
+# 7. VEHICLE COLLECTION
+==================================================
+
+Long-term target: hundreds of unique vehicles.
+
+Categories:
+
+- Hypercars.
+- Supercars.
+- Sports cars.
+- Muscle cars.
+- Classic cars.
+- Luxury sedans.
+- SUVs.
+- Rally cars.
+- Drift vehicles.
+- Off-road vehicles.
+- Track vehicles.
+- Electric vehicles.
+
+Every vehicle must have its own data configuration.
+
+Include:
+
+- Maximum speed.
+- Acceleration.
+- Handling.
+- Braking.
+- Weight.
+- Drive type.
+- Engine characteristics.
+- Transmission.
+- Tire setup.
+- Upgrade compatibility.
+
+Use original or properly licensed 3D assets.
+
+Create a 3D showroom with:
+- Rotatable vehicles.
+- Inspection camera.
+- Vehicle information.
+- Performance statistics.
+- Purchase buttons.
+- Preview functionality.
+
+==================================================
+# 8. COIN AND ECONOMY SYSTEM
+==================================================
+
+Create an in-game currency named:
+
+VELOCITY COINS
+
+Players earn coins through:
+
+- Racing.
+- Exploration.
+- Missions.
+- Challenges.
+- Discoveries.
+- Championships.
+- Multiplayer competitions.
+- Hidden collectibles.
+
+Implement:
+- Coin balance.
+- Rewards.
+- Vehicle purchasing.
+- Upgrade spending.
+- Eligible vehicle selling.
+- Purchase validation.
+- Player progression.
+
+The economy must work in the browser version.
+
+Never accept invalid purchases.
+
+For offline mode, store progression locally.
+
+For online mode, important currency operations must be server-validated.
+
+==================================================
+# 9. ADVANCED GARAGE
+==================================================
+
+Create a fully interactive 3D garage.
+
+Players must be able to:
+
+- Browse owned vehicles.
+- Select a vehicle.
+- Rotate the inspection camera.
+- Change paint.
+- Select custom colors.
+- Apply metallic finishes.
+- Change wheels.
+- Customize rims.
+- Add spoilers.
+- Change bumpers.
+- Add decals.
+- Change window tint.
+- Upgrade engines.
+- Upgrade transmission.
+- Upgrade suspension.
+- Upgrade tires.
+- Upgrade brakes.
+- Upgrade aerodynamics.
+- Upgrade exhaust.
+
+Show before-and-after performance statistics.
+
+Customization must visibly affect the actual 3D vehicle where implemented.
+
+==================================================
+# 10. TRAFFIC SYSTEM
+==================================================
+
+Create browser-efficient intelligent traffic.
+
+Traffic categories:
+
+- Cars.
+- Buses.
+- Trucks.
+- Motorcycles.
+- Delivery vehicles.
+- Emergency vehicles.
+
+Implement:
+
+- Road navigation.
+- Lane following.
+- Steering.
+- Braking.
+- Turning.
+- Traffic signals.
+- Basic collision avoidance.
+- Vehicle spawning.
+- Vehicle despawning.
+
+Traffic should be more detailed near the player.
+
+Distant traffic should use simpler simulation.
+
+Allow adjustable traffic density.
+
+==================================================
+# 11. POLICE AI
+==================================================
+
+Create a fictional police and wanted system.
+
+Wanted levels:
+
+0. No pursuit.
+1. Police attention.
+2. Active pursuit.
+3. Multiple police vehicles.
+4. Advanced pursuit events.
+5. High-intensity special event.
+
+Include:
+- Patrol.
+- Detection.
+- Target tracking.
+- Pursuit states.
+- Search states.
+- Disengagement.
+- Event-based difficulty.
+
+The system must be part of fictional gameplay.
+
+==================================================
+# 12. DYNAMIC WEATHER
+==================================================
+
+Create:
+
+- Clear weather.
+- Cloudy weather.
+- Rain.
+- Heavy rain.
+- Thunderstorms.
+- Fog.
+- Dust storms.
+- Snow in appropriate regions.
+
+Implement a changing day-night cycle.
+
+Weather should affect:
+
+- Lighting.
+- Visibility.
+- Road appearance.
+- Tire grip.
+- Vehicle handling.
+- Audio.
+- Reflections.
+- Environmental effects.
+
+Use scalable effects to maintain browser performance.
+
+==================================================
+# 13. RACING MODES
+==================================================
+
+Implement:
+
+- Street Racing.
+- Circuit Racing.
+- Drag Racing.
+- Drift Challenges.
+- Time Trials.
+- Rally Racing.
+- Off-Road Racing.
+- Cross-Country.
+- Checkpoint Events.
+- Highway Challenges.
+- Speed Challenges.
+- Championships.
+- Multiplayer Racing.
+- Free Roam.
+
+Every event must include:
+
+- Start point.
+- Finish point.
+- Checkpoints.
+- Countdown.
+- Timer.
+- Opponent AI.
+- Race position.
+- Rewards.
+- Results screen.
+
+==================================================
+# 14. INTERACTIVE IN-GAME SMARTPHONE
+==================================================
+
+Create a fully interactive smartphone UI.
+
+Applications:
+
+GPS MAP:
+World map, destinations, races and garages.
+
+RACING:
+Events and race invitations.
+
+GARAGE:
+Owned cars and upgrades.
+
+MESSAGES:
+Missions, NPC messages and notifications.
+
+PROFILE:
+Player level, coins, cars and achievements.
+
+FRIENDS:
+Friends and online sessions.
+
+SETTINGS:
+Graphics, controls, audio and accessibility.
+
+Phone interactions must perform real actions.
+
+==================================================
+# 15. PC CONTROLS
+==================================================
+
+Support:
+
+W - Accelerate.
+S - Brake / Reverse.
+A - Steer Left.
+D - Steer Right.
+SPACE - Handbrake.
+C - Change Camera.
+H - Horn.
+ESC - Pause.
+
+Also support arrow keys.
+
+Include configurable keyboard controls.
+
+Add optional gamepad support using the browser Gamepad API.
+
+Allow sensitivity adjustments.
+
+==================================================
+# 16. ANDROID MOBILE BROWSER CONTROLS
+==================================================
+
+The mobile browser version is equally important.
+
+Design a responsive landscape-oriented driving interface.
+
+Touch controls:
+
+- Left steering.
+- Right steering.
+- Steering wheel option.
+- Accelerate.
+- Brake.
+- Reverse.
+- Handbrake.
+- Camera switch.
+- Horn.
+- Pause.
+
+Include:
+
+- Touch input handling.
+- Multi-touch support.
+- Adjustable button sizes.
+- Adjustable transparency.
+- Adjustable sensitivity.
+- Left-handed control layout.
+- Right-handed control layout.
+- Button repositioning.
+- Fullscreen support where permitted.
+
+Do not allow accidental browser scrolling while driving.
+
+Handle touch cancellation and page lifecycle correctly.
+
+On smaller screens, make controls readable and comfortable without covering the vehicle or important HUD information.
+
+Support landscape orientation as a preferred mode without making unsupported orientation locking mandatory.
+
+==================================================
+# 17. CAMERA SYSTEM
+==================================================
+
+Implement:
+
+- Third-person chase.
+- Close chase.
+- Hood camera.
+- Cockpit camera.
+- Bumper camera.
+- Cinematic camera.
+- Free camera.
+- Replay camera.
+
+The camera must follow the vehicle smoothly.
+
+Support:
+- Camera collision avoidance.
+- Adjustable sensitivity.
+- Different camera distances.
+- Smooth transitions.
+
+==================================================
+# 18. AUDIO
+==================================================
+
+Implement browser-compatible audio.
+
+Include:
+
+- Engine idle.
+- Acceleration sound.
+- RPM-based engine pitch.
+- Gear shifting.
+- Exhaust.
+- Tire skid.
+- Brakes.
+- Collision.
+- Wind.
+- Rain.
+- Traffic.
+- City ambience.
+- Ocean waves.
+- Forest ambience.
+
+Respect browser audio activation restrictions.
+
+Do not start audio unexpectedly before user interaction.
+
+Allow separate audio volume controls.
+
+Use original or appropriately licensed sound assets.
+
+==================================================
+# 19. USER INTERFACE
+==================================================
+
+Create a premium racing-game interface.
+
+Main menu:
+
+- Play.
+- Continue.
+- Garage.
+- Showroom.
+- Map.
+- Events.
+- Multiplayer.
+- Profile.
+- Settings.
+
+Driving HUD:
+
+- Speedometer.
+- RPM.
+- Gear.
+- Mini-map.
+- Currency.
+- Race objective.
+- Position.
+- Lap count.
+- Timer.
+- Notifications.
+
+Responsive design is mandatory.
+
+The interface must automatically adapt to:
+- Desktop monitors.
+- Laptop displays.
+- Tablets.
+- Android smartphones.
+
+All buttons must have implemented actions.
+
+Do not create decorative buttons that pretend to work.
+
+==================================================
+# 20. SAVE SYSTEM AND LOCAL DATA
+==================================================
+
+Use IndexedDB for robust browser-local persistence.
+
+Save:
+
+- Player profile.
+- Currency.
+- Owned vehicles.
+- Garage customization.
+- Vehicle upgrades.
+- Event progress.
+- Achievements.
+- Settings.
+- Control layouts.
+- Player statistics.
+
+Implement:
+- Automatic saving.
+- Save validation.
+- Recovery handling.
+- Versioned data migrations.
+- Corrupted-data handling.
+
+Do not rely only on temporary React state or session storage.
+
+For supported browsers, preserve progress between sessions.
+
+Optional cloud synchronization can be added later through a secure backend.
+
+Never expose authentication credentials or secret keys in frontend code.
+
+==================================================
+# 21. ONLINE MULTIPLAYER
+==================================================
+
+Design multiplayer as a future expandable system.
+
+Features:
+
+- Player accounts.
+- Friend lists.
+- Public sessions.
+- Private sessions.
+- Online free roam.
+- Multiplayer races.
+- Matchmaking.
+- Invitations.
+- Leaderboards.
+
+Technical requirements:
+
+- Server-authoritative validation.
+- Player synchronization.
+- Vehicle synchronization.
+- Network interpolation.
+- Latency handling.
+- Reconnection.
+- Secure rewards.
+- Session management.
+
+Do not fake multiplayer using locally generated opponents.
+
+Do not claim online multiplayer works until independent browsers or devices have successfully connected.
+
+First complete the single-player game.
+
+==================================================
+# 22. PROGRESSIVE WEB APP
+==================================================
+
+Prepare VELOCITY WORLD as an installable PWA where the browser supports it.
+
+Include:
+
+- Web app manifest.
+- Application icons.
+- Service worker.
+- Appropriate asset caching.
+- Loading screen.
+- Installability.
+- Offline fallback.
+- Responsive interface.
+- Standalone launch support where available.
+
+The installed PWA must launch the actual playable game.
+
+Do not make it a shortcut to a promotional website.
+
+Cache only suitable assets and update cached game resources safely.
+
+For the first release, make single-player functionality available offline where possible.
+
+Do not claim online features work offline.
+
+==================================================
+# 23. PERFORMANCE OPTIMIZATION
+==================================================
+
+The game must be efficient across different hardware.
+
+DEVELOPMENT PC:
+
+RTX 3080 Ti
+Ryzen 5 5600G
+16GB RAM
+
+Optimize the development version for high-quality 3D rendering.
+
+Also create scalable quality profiles.
+
+### PC ULTRA
+High-quality rendering and more detailed environments.
+
+### PC HIGH
+Balanced high-quality graphics.
+
+### PC MEDIUM
+Reduced shadows and effects.
+
+### PC LOW
+Reduced resource usage.
+
+### MOBILE HIGH
+Suitable higher-end smartphones.
+
+### MOBILE BALANCED
+Balanced image quality and performance.
+
+### MOBILE PERFORMANCE
+Reduced rendering cost and battery usage.
+
+### WEB PERFORMANCE
+Conservative browser rendering settings.
+
+Implement:
+
+- LOD.
+- Frustum culling.
+- Efficient shadows.
+- Texture compression where supported.
+- Efficient geometry.
+- Object pooling.
+- Reduced draw calls.
+- Lazy loading.
+- Asset streaming.
+- Memory management.
+- Adaptive resolution.
+- Adaptive traffic density.
+
+Do not load every vehicle, environment asset, texture, and world region at startup.
+
+Measure real frame times and memory usage.
+
+The RTX 3080 Ti is for development quality, not a guarantee of high FPS on every target device.
+
+==================================================
+# 24. BROWSER COMPATIBILITY AND ERROR HANDLING
+==================================================
+
+Support modern browsers with WebGL 2.
+
+Test:
+- Chrome.
+- Edge.
+- Supported Firefox versions.
+- Android Chrome.
+- Other supported mobile browsers.
+
+Implement:
+
+- WebGL availability detection.
+- Context-loss recovery.
+- Graphics fallback.
+- Asset loading error handling.
+- Network error handling.
+- Resize handling.
+- Device-pixel-ratio limits.
+- Tab visibility handling.
+- Pause and resume.
+- Audio permission handling.
+
+If the browser cannot support the required rendering features, display a useful error message rather than a blank screen.
+
+Do not require WebGPU for the initial release.
+
+==================================================
+# 25. BACKEND AND ONLINE SERVICES
+==================================================
+
+Keep the initial game playable without a mandatory backend.
+
+Single-player features should work locally.
+
+Future backend capabilities:
+
+- Account authentication.
+- Cloud saves.
+- Multiplayer.
+- Leaderboards.
+- Friends.
+- Server-authoritative economy.
+- Event services.
+
+Use a clean API layer.
+
+Do not place private credentials in client-side JavaScript.
+
+Provide clear documentation for backend deployment requirements.
+
+Do not create fake login or multiplayer systems.
+
+==================================================
+# 26. GODOT 4.7 FUTURE PORTABILITY
+==================================================
+
+The current deliverable is a web-first game.
+
+However, maintain the project architecture so gameplay systems can later be recreated in Godot 4.7.
+
+Keep separate:
+
+- Vehicle specifications.
+- Vehicle configuration data.
+- Upgrade definitions.
+- Race data.
+- Mission data.
+- Economy definitions.
+- World region definitions.
+- Control specifications.
+- Game balance values.
+
+Use documented JSON data formats where appropriate.
+
+Create a portability document explaining:
+
+1. Which systems are web-specific.
+2. Which systems are engine-independent.
+3. Which systems need to be rebuilt in Godot.
+4. How vehicle data can be reused.
+5. How world assets can be exported.
+6. How UI and controls should be redesigned.
+7. How saves should be migrated where possible.
+
+IMPORTANT:
+
+The React and Three.js project is not a Godot project.
+
+Do not claim it can be directly imported into Godot.
+
+The long-term Godot implementation must be a separately created and tested project.
+
+==================================================
+# 27. PROJECT FOLDER STRUCTURE
+==================================================
+
+Use a clean project structure.
+
+VELOCITY_WORLD_WEB/
+
+src/
+  app/
+  components/
+  game/
+    core/
+    rendering/
+    physics/
+    vehicles/
+    camera/
+    world/
+    traffic/
+    police/
+    racing/
+    economy/
+    garage/
+    smartphone/
+    audio/
+    input/
+    saves/
+    multiplayer/
+    optimization/
+  hooks/
+  services/
+  data/
+  styles/
+
+public/
+  assets/
+    vehicles/
+    environments/
+    buildings/
+    roads/
+    textures/
+    audio/
+    effects/
+    ui/
+  icons/
+
+documentation/
+  architecture/
+  testing/
+  godot-portability/
+
+tests/
+
+Keep modules organized.
+
+Do not put the entire game in one giant component or script.
+
+==================================================
+# 28. DEVELOPMENT MILESTONES
+==================================================
+
+Follow these phases strictly.
+
+PHASE 0 — PROJECT INSPECTION
+
+Inspect the existing project.
+
+Identify dependencies, architecture, build configuration, and supported browser features.
+
+Create a backup or preserve existing working files.
+
+PHASE 1 — REAL PLAYABLE BROWSER GAME
+
+Implement:
+
+- Three.js game canvas.
+- One 3D vehicle.
+- Vehicle physics.
+- Acceleration.
+- Steering.
+- Braking.
+- Reverse.
+- Third-person camera.
+- Basic environment.
+- Roads.
+- Collision.
+- PC keyboard controls.
+- Android touch controls.
+- Speedometer.
+- Pause menu.
+
+ACCEPTANCE TEST:
+
+The player must be able to open the browser game and actually drive a 3D vehicle.
+
+PHASE 2 — STARTER OPEN WORLD
+
+Implement:
+
+- Detailed city region.
+- Road connections.
+- Buildings.
+- Vegetation.
+- Terrain.
+- Lighting.
+- Traffic.
+- Map.
+- Free-roam exploration.
+
+PHASE 3 — VEHICLE COLLECTION AND GARAGE
+
+Implement:
+
+- Vehicle showroom.
+- Vehicle selection.
+- Coin system.
+- Car purchasing.
+- Garage.
+- Vehicle customization.
+- Performance upgrades.
+- Local saving.
+
+PHASE 4 — ADVANCED GAMEPLAY
+
+Implement:
+
+- Racing modes.
+- Missions.
+- Weather.
+- Day-night cycle.
+- Police AI.
+- Traffic improvements.
+- Exploration rewards.
+
+PHASE 5 — EXPANDED OPEN WORLD
+
+Implement the remaining regions.
+
+Add world streaming.
+
+Expand the vehicle collection.
+
+Optimize asset loading.
+
+PHASE 6 — ONLINE MULTIPLAYER
+
+Develop actual backend networking.
+
+Test independent browser connections.
+
+PHASE 7 — PWA AND MOBILE POLISH
+
+Complete:
+- Installability.
+- Offline support.
+- Touch controls.
+- Browser compatibility.
+- Mobile performance.
+- Save persistence.
+
+PHASE 8 — GODOT PORTABILITY PREPARATION
+
+Prepare:
+- Portable data files.
+- Asset exports.
+- Technical documentation.
+- Godot system implementation roadmap.
+
+==================================================
+# 29. TESTING AND QUALITY ASSURANCE
+==================================================
+
+Never claim a feature is completed simply because code was generated.
+
+Test:
+
+VEHICLE:
+- Acceleration.
+- Steering.
+- Braking.
+- Reverse.
+- Wheel rotation.
+- Collision.
+- Suspension.
+- Camera.
+
+WORLD:
+- Roads.
+- Environment collision.
+- Scene loading.
+- World transitions.
+- Terrain.
+
+CONTROLS:
+- Keyboard.
+- Touch.
+- Multi-touch.
+- Gamepad where supported.
+
+ECONOMY:
+- Coin earning.
+- Vehicle purchasing.
+- Upgrade purchasing.
+- Invalid purchase rejection.
+- Persistence.
+
+BROWSER:
+- Loading.
+- Resizing.
+- WebGL.
+- Context loss.
+- Tab switching.
+- Mobile fullscreen.
+- Audio activation.
+
+PWA:
+- Installation.
+- Launch.
+- Asset caching.
+- Update behavior.
+- Offline fallback.
+
+MULTIPLAYER:
+- Independent connections.
+- Player synchronization.
+- Validated rewards.
+- Disconnection handling.
+
+Maintain a development status report:
+
+COMPLETED
+PARTIALLY COMPLETED
+NOT IMPLEMENTED
+NOT TESTED
+BLOCKED
+
+==================================================
+# 30. AI DEVELOPMENT WORKING RULES
+==================================================
+
+You must work as a professional coding and game-development agent.
+
+For every development task:
+
+1. Inspect the existing source files.
+2. Understand the current project structure.
+3. Identify the required changes.
+4. Preserve existing functionality.
+5. Implement complete and compatible code.
+6. Connect all required systems.
+7. Check imports and dependencies.
+8. Check build errors.
+9. Test actual gameplay whenever execution is available.
+10. Explain any remaining limitations.
+
+Do not:
+
+- Generate only screenshots.
+- Generate a static website.
+- Fake 3D gameplay.
+- Use decorative nonfunctional buttons.
+- Pretend mobile controls work without testing.
+- Pretend multiplayer is operational without a server.
+- Claim an APK was generated from a PWA.
+- Claim Godot compatibility for React components.
+- Delete existing working files without authorization.
+- Silently replace missing features with placeholders.
+
+If code generation is incomplete, continue by implementing the missing files.
+
+Prioritize a functioning game over an impressive but empty presentation.
+
+==================================================
+# 31. FINAL GAME VISION
+==================================================
+
+VELOCITY WORLD should ultimately become a massive, immersive, visually impressive open-world racing game.
+
+Players must eventually be able to:
+
+- Explore 100–150 square kilometers.
+- Drive hundreds of vehicles.
+- Experience realistic driving physics.
+- Participate in multiple racing events.
+- Collect Velocity Coins.
+- Purchase vehicles.
+- Customize cars.
+- Upgrade performance.
+- Interact with intelligent traffic.
+- Experience dynamic weather.
+- Encounter police AI.
+- Use an interactive smartphone.
+- Build a personal garage.
+- Explore hidden locations.
+- Play with friends online.
+- Access the game through PC and mobile browsers.
+- Install the web game as a PWA where supported.
+- Eventually play native Godot versions.
+
+The initial version must be genuinely playable.
+
+The final game must be modular, expandable, optimized, and technically maintainable.
+
+PROJECT NAME: VELOCITY WORLD
+
+VERSION: 3.0 WEB-FIRST EDITION
+
+INITIAL ENGINE: THREE.JS
+
+INITIAL PHYSICS: RAPIER 3D
+
+INITIAL APPLICATION: REACT + TYPESCRIPT
+
+INITIAL PLATFORMS: WINDOWS BROWSER + ANDROID BROWSER
+
+FUTURE ENGINE: GODOT 4.7
+
+PRIMARY OBJECTIVE: CREATE A REAL PLAYABLE BROWSER GAME.
+
+# START DEVELOPMENT NOW
+
+First inspect the available development environment.
+
+Then build PHASE 1.
+
+Create the actual 3D driving game, not a mockup.
+
+After Phase 1 works, continue to the next milestones without destroying existing functionality.
+
+MAKE VELOCITY WORLD A REAL, PLAYABLE GAME.
